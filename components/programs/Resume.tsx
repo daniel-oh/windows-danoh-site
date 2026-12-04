@@ -32,7 +32,7 @@ export function Resume() {
       </div>
 
       <Section title="PROFILE">
-        <p style={{ fontStyle: "italic", marginBottom: 8 }}>
+        <p style={{ marginBottom: 8 }}>
           Senior platform engineer in cybersecurity, 8+ years across AWS, Azure, and GCP. At Nike I build self-service security platforms that let teams ship secure by default. I also build <strong>Floeberg</strong> on the side.
         </p>
       </Section>
