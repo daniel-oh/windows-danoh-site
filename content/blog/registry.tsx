@@ -34,6 +34,7 @@ import { Rive } from "@/components/mdx/Rive";
 import { Reel } from "@/components/mdx/Reel";
 import { ScrollTable } from "@/components/mdx/ScrollTable";
 
+import Binaural, { meta as binaural } from "./posts/binaural-beats.mdx";
 import AudioThread, { meta as audioThread } from "./posts/audio-thread.mdx";
 import MinerInTheAnalytics, { meta as minerInTheAnalytics } from "./posts/miner-in-the-analytics.mdx";
 import Camera, { meta as camera } from "./posts/camera.mdx";
@@ -54,6 +55,7 @@ type MDXContent = ComponentType<{ components?: MDXComponents }>;
 // `satisfies` typo-proofs every meta against the BlogPost shape at
 // compile time — a missing field in an MDX meta fails tsc, not prod.
 const entries = [
+  [binaural, Binaural],
   [minerInTheAnalytics, MinerInTheAnalytics],
   [audioThread, AudioThread],
   [camera, Camera],

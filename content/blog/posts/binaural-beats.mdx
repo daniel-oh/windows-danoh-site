@@ -1,0 +1,56 @@
+{/* Metadata is the `meta` export below — one file, one source. */}
+
+export const meta = {
+  slug: "binaural-beats",
+  title: "What a binaural beat looks like on water",
+  date: "2026-12-04",
+  author: "Daniel Oh",
+  summary:
+    "A meditation player for FindMyFeels: two tones made live in the browser, and two sets of ripples on water that show the beat between them.",
+  tags: ["launch", "audio", "design"],
+  readingTime: "3 min",
+};
+
+What would sound look like if you could see it?
+
+I wanted to explore that question while building the meditation sessions for [FindMyFeels](https://findmyfeels.com/meditate). They are built on binaural beats, and a binaural beat is a strange thing to design for, because the part you notice is not in the audio at all.
+
+Play one steady tone into your left ear and a slightly different one into your right. Tones at 130 Hz and 126 Hz, say. Nothing in either ear is pulsing, yet many people hear a slow throb at the difference between them: 4 times a second. No 4 Hz tone is being played. The pulse is something your hearing makes from the two.
+
+I wanted that invisible relationship to have a shape.
+
+<Reel
+  src="/blog/binaural-beats/binaural-reel.mp4"
+  poster="/blog/binaural-beats/binaural-reel-poster.jpg"
+  title="findmyfeels-meditate.mp4"
+  alt="A 34 second screen recording of the FindMyFeels meditation player. Two sets of ripples spread across pale blue water, one from the left labelled with the left ear's tone in Hz, one from the right labelled with the right ear's. A pulse readout sits between them. The timeline below is scrubbed and the pulse drops from about 10 Hz to 4 Hz as the two tones draw closer, and the bands where the ripples cross slow down. Captions read: headphones on, one tone in your left ear, another in your right, the difference is what you hear as a pulse, as it narrows the rhythm slows, sit with the sound."
+  caption="The sound in this clip is different in each ear. Headphones on, volume low."
+/>
+
+## The sound is made, not played
+
+There are no audio files. Each session is two lanes of numbers: the pitch both ears share, and the gap between them. The left ear gets the shared pitch plus half the gap, the right ear the shared pitch minus half. The whole session is scheduled on the audio clock up front, so it stays exact in a background tab, and pausing just stops that clock.
+
+The tones themselves come from a small AudioWorklet that computes one pure sine per ear, sample by sample, from a running phase. I started with the browser's own oscillator, and Chrome's emits a rare full-scale click while its pitch is gliding. A full-scale click in a pair of headphones, in the middle of a quiet session, is the one thing this feature cannot do. A running phase never jumps, so a glide cannot click.
+
+The longer sessions are shaped from measurements of reference recordings. A conformance script renders every session offline through the same audio graph and checks it against them: the beat steady to within 0.05 Hz, pitch within 12 cents, level within 1 dB, and no clicks anywhere. Sessions run from 5 to 76 minutes, plus sleep sessions that fade out without a bell and a background mode with no tones at all.
+
+## The water moves slower than the sound
+
+The picture is the pool that sits on the FindMyFeels home page, a WebGL water surface. During a session, rings spread from a point on each side, one set for each ear, labelled with the tone that ear is hearing. Higher tones draw closer rings, so as a session steps down in pitch the rings widen. The higher ear's rings are a little tighter than the other's, and where the two sets cross they fall in and out of step. Those slow bands are the beat.
+
+The honest version of that picture would be unwatchable. The real tones are hundreds of cycles a second, and even the pulse is several beats a second, which is flicker territory. So the gap is magnified and the motion slowed until nothing flashes. Move the marker on the timeline and the water redraws for that moment. Leave it alone and it drifts with the session.
+
+It is a picture of the audio. It is not a reading of your body or your brain, and the page says so in those words.
+
+## What it doesn't claim
+
+The pulse readout names a range: delta, theta, alpha or beta. Those names are borrowed from brainwave recordings, and on FindMyFeels they describe how fast the sound's pulse is and nothing else.
+
+The research on binaural beats and relaxation, attention and sleep is mixed, and it isn't established that listening makes your brain follow the beat. The page says that too, next to the cautions: listen sitting or lying down, start quiet, and talk to a doctor first if you have epilepsy or a seizure condition. And the site already had a check that fails on phrases it must never say. I added brain-state claims to it, so "puts your brain into theta" cannot ship by accident in a later copy edit.
+
+That is the same stance as [the rest of the site](/blog/one-day-128-feelings): say precisely what a thing is, and say what it isn't.
+
+## Sit with the sound
+
+It's free and runs in your browser at [findmyfeels.com/meditate](https://findmyfeels.com/meditate). Headphones on, volume low.

@@ -3,6 +3,17 @@
 import type { BlogPost } from "./types";
 
 export const posts = [
+  // binaural-beats.mdx
+  {
+    slug: "binaural-beats",
+    title: "What a binaural beat looks like on water",
+    date: "2026-12-04",
+    author: "Daniel Oh",
+    summary:
+      "A meditation player for FindMyFeels: two tones made live in the browser, and two sets of ripples on water that show the beat between them.",
+    tags: ["launch", "audio", "design"],
+    readingTime: "3 min",
+  },
   // audio-thread.mdx
   {
     slug: "audio-thread",
