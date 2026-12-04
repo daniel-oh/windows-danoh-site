@@ -6,6 +6,7 @@ import Link from "next/link";
 import styles from "./Welcome.module.css";
 import { Odometer } from "../Odometer";
 import check from "@/components/assets/check.png";
+import { workUrl } from "@/lib/workSite";
 import { newestPosts } from "@/content/blog/posts";
 import { createWindow } from "@/lib/createWindow";
 import { openProgram, PROGRAMS } from "@/lib/programs";
@@ -341,6 +342,10 @@ const contentByKey = {
           <Link href="/blog" onClick={(e) => { e.preventDefault(); openBlog(); }} style={{ color: "#000080" }}><strong>Blog</strong></Link> are
           both here, or try generating your own app: hit <strong>Start &gt; Run</strong>,
           describe what you want, and the AI builds it in seconds.
+        </p>
+        <p>
+          Need something designed, built or fixed?{" "}
+          <a href={workUrl("welcome")} target="_blank" rel="noopener noreferrer" style={{ color: "#000080" }}><strong>Work with me</strong></a>.
         </p>
         <p style={{ fontSize: 11, color: "#444" }}>
           To try the AI, bring your own Anthropic API key in{" "}

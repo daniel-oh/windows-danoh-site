@@ -3,6 +3,7 @@
 // WindowBody tree keeps importing it exactly as before.
 import Image from "next/image";
 import styles from "./Resume.module.css";
+import { workUrl } from "@/lib/workSite";
 
 export function Resume() {
   return (
@@ -114,6 +115,10 @@ export function Resume() {
 
       <div className={styles.downloadSection}>
         <a href="/Daniel_Oh_Resume.pdf" download className={styles.downloadButton}>Download PDF</a>
+        <p className={styles.workLine}>
+          Available for independent projects.{" "}
+          <a href={workUrl("resume")} target="_blank" rel="noopener noreferrer">Work with me</a>
+        </p>
       </div>
     </div>
   );

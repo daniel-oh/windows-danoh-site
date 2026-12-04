@@ -5,6 +5,7 @@ import { ProgramEntry, programsAtom, programsValueAtom } from "@/state/programs"
 import defaultIcon from "./assets/window.png";
 import blogIcon from "./assets/blog-icon.png";
 import resumeIcon from "./assets/resume-icon.png";
+import { openWorkSite } from "@/lib/workSite";
 import Image from "next/image";
 import { createWindow } from "@/lib/createWindow";
 import { openProgram } from "@/lib/programs";
@@ -59,6 +60,8 @@ const RECYCLE_ICON_ID = "__recycle__";
 const GLASS_ICON_ID = "__glass__";
 const CAMERA_ICON_ID = "__camera__";
 const SAMPLER_ICON_ID = "__sampler__";
+// Not a program: a shortcut to the commercial site, work.danoh.com.
+const WORK_ICON_ID = "__work__";
 
 function getDefaultPositions(programs: ProgramEntry[], existing: IconPositions): IconPositions {
   const positions = { ...existing };
@@ -111,6 +114,7 @@ function getDefaultPositions(programs: ProgramEntry[], existing: IconPositions):
   if (!positions[GLASS_ICON_ID]) placeInFirstFree(GLASS_ICON_ID);
   if (!positions[CAMERA_ICON_ID]) placeInFirstFree(CAMERA_ICON_ID);
   if (!positions[SAMPLER_ICON_ID]) placeInFirstFree(SAMPLER_ICON_ID);
+  if (!positions[WORK_ICON_ID]) placeInFirstFree(WORK_ICON_ID);
 
   // Programs (Snake.exe, anything generated) stack under the built-ins.
   for (const program of programs) {
@@ -205,6 +209,7 @@ export const Desktop = () => {
   const openGlass = useCallback(() => openProgram("glass"), []);
   const openCamera = useCallback(() => openProgram("camera"), []);
   const openSampler = useCallback(() => openProgram("sampler"), []);
+  const openWork = useCallback(() => openWorkSite("desktop"), []);
 
   // Right-click / long-press the empty desktop → the classic Win98
   // background menu. createContextMenu wires both the mouse and the
@@ -244,6 +249,7 @@ export const Desktop = () => {
       GLASS_ICON_ID,
       CAMERA_ICON_ID,
       SAMPLER_ICON_ID,
+      WORK_ICON_ID,
     ])
       place(id);
     for (const program of programs) place(program.id);
@@ -402,6 +408,18 @@ export const Desktop = () => {
         position={shownPositions[SAMPLER_ICON_ID] || { col: 0, row: 5 }}
         placed={!!shownPositions[SAMPLER_ICON_ID]}
         onMove={(col, row) => moveIcon(SAMPLER_ICON_ID, col, row)}
+        mobile={mobile}
+      />
+      <BuiltInIcon
+        id={WORK_ICON_ID}
+        name="Work with me"
+        icon="/icons/work.png"
+        onOpen={openWork}
+        isSelected={selectedIcon === WORK_ICON_ID}
+        onSelect={() => setSelectedIcon(WORK_ICON_ID)}
+        position={shownPositions[WORK_ICON_ID] || { col: 0, row: 6 }}
+        placed={!!shownPositions[WORK_ICON_ID]}
+        onMove={(col, row) => moveIcon(WORK_ICON_ID, col, row)}
         mobile={mobile}
       />
       <BuiltInIcon

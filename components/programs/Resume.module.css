@@ -204,3 +204,28 @@
   padding-top: 8px;
   border-top: 1px solid #ddd;
 }
+
+/* Under the download button: where the commercial site lives. */
+.workLine {
+  margin: 12px 0 0;
+  font-size: 13px;
+  color: #333;
+}
+
+.workLine a {
+  color: #000080;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+@media (max-width: 768px), (pointer: coarse) {
+  .workLine {
+    font-size: 14px;
+  }
+  .workLine a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    padding: 0 2px;
+  }
+}

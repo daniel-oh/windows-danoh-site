@@ -8,6 +8,7 @@ import { useEffect, useMemo, useRef, useSyncExternalStore } from "react";
 import { focusedWindowAtom } from "@/state/focusedWindow";
 import { windowsListAtom } from "@/state/windowsList";
 import { isMobile } from "@/lib/isMobile";
+import { openWorkSite } from "@/lib/workSite";
 import { SkipLink } from "@/components/SkipLink";
 import { windowAtomFamily, type WindowState } from "@/state/window";
 import { Window } from "./Window";
@@ -634,6 +635,8 @@ function StartMenu() {
     // Read
     { label: "Blog", programType: "blog", separatorBefore: true, cb: () => openProgram("blog") },
     { label: "Resume", programType: "resume", cb: () => openProgram("resume") },
+    // Leaves the desktop: the commercial site, in a new tab.
+    { label: "Work with me", cb: () => openWorkSite("start-menu") },
     // Create
     { label: "Run", programType: "run", separatorBefore: true, cb: () => openProgram("run") },
     // Connect

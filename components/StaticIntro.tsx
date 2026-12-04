@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { newestPosts } from "@/content/blog/posts";
+import { workUrl } from "@/lib/workSite";
 
 // Server-rendered boot screen. This is the SEO fix for the SPA problem:
 // the raw homepage HTML previously contained ~41 characters of icon
@@ -44,7 +45,8 @@ export function StaticIntro() {
             the AI builds it in front of you. Read the{" "}
             <Link href="/blog">blog</Link>, grab the{" "}
             <a href="/resume">resume</a>, or say hello at{" "}
-            <a href="mailto:hello@danoh.com">hello@danoh.com</a>.
+            <a href="mailto:hello@danoh.com">hello@danoh.com</a>.{" "}
+            For client work, see <a href={workUrl("intro")}>work.danoh.com</a>.
           </p>
           <p style={{ margin: "0 0 4px", fontWeight: "bold", fontSize: 12 }}>
             Latest from the blog
