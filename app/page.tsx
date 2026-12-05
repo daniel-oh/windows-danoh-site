@@ -44,6 +44,9 @@ const personLd = {
         "https://www.linkedin.com/in/daniel-oh/",
         "https://github.com/daniel-oh",
         "https://x.com/danohstudio",
+        // the practice site names this same person as its founder, by this
+        // record's id; listing it here closes the link from both sides
+        "https://work.danoh.com",
       ],
     },
     {
