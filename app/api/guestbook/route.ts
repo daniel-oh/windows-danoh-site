@@ -1,3 +1,4 @@
+import { verifyTurnstile } from "@/lib/turnstile";
 import { query, hasDatabase } from "@/lib/db";
 import Anthropic from "@anthropic-ai/sdk";
 import { getCheapestModel } from "@/ai/client";
@@ -137,12 +138,14 @@ export async function POST(req: Request) {
     visitorId,
     website, // honeypot — humans never fill this
     elapsedMs, // ms between form mount and submit
+    turnstile,
   } = (body ?? {}) as {
     name?: unknown;
     message?: unknown;
     visitorId?: unknown;
     website?: unknown;
     elapsedMs?: unknown;
+    turnstile?: unknown;
   };
 
   const ip = getClientIP(req);
@@ -158,6 +161,13 @@ export async function POST(req: Request) {
   if (typeof elapsedMs === "number" && elapsedMs < MIN_FORM_ELAPSED_MS) {
     console.warn("[guestbook] too-fast submit", { ip, ua, elapsedMs });
     return Response.json({ status: "received" });
+  }
+  if (!(await verifyTurnstile(turnstile, ip))) {
+    console.warn("[guestbook] turnstile failed", { ip });
+    return Response.json(
+      { error: "The check that this is a person did not pass. Try again in a moment." },
+      { status: 403 },
+    );
   }
 
   if (!isValidVisitor(visitorId)) {

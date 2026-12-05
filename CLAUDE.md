@@ -86,6 +86,7 @@ in-browser virtual filesystem over IndexedDB / FileSystemAccess).
 | AI access gate (local)     | `lib/apiGuard.ts` (invite codes, session cookie) |
 | Guestbook spam             | honeypot + min-elapsed + rate limits + AI moderation |
 | Contact form spam          | honeypot + URL count cap + rate limits         |
+| Turnstile (optional)       | `lib/turnstile.ts` + `components/Turnstile.tsx` on contact and guestbook. Off unless `TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY` are set; the widget must list danoh.com first |
 | Email header injection     | `lib/notify.ts` strips CR/LF from subject / reply_to |
 | Client chunk-load recovery | `components/ChunkReloadGuard.tsx` (single reload per 10s) |
 | Client error telemetry     | `app/global-error.tsx` → `posthog.capture("client_error", …)` |

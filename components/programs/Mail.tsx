@@ -1,5 +1,6 @@
 "use client";
 
+import { Turnstile } from "@/components/Turnstile";
 import { useSetAtom } from "jotai";
 import { useEffect, useRef, useState } from "react";
 import { windowsListAtom } from "@/state/windowsList";
@@ -60,6 +61,10 @@ export function Mail({ id }: { id: string }) {
   const [subject, setSubject] = useState("");
   const [body, setBody] = useState("");
   const [website, setWebsite] = useState(""); // honeypot
+  // Turnstile: the token, and a counter that asks for a fresh one after
+  // each attempt (a token only works once). Empty when the check is off.
+  const [human, setHuman] = useState("");
+  const [tries, setTries] = useState(0);
   const [status, setStatus] = useState<Status>("idle");
   const [errorMsg, setErrorMsg] = useState("");
   const [copied, setCopied] = useState(false);
@@ -140,8 +145,10 @@ export function Mail({ id }: { id: string }) {
           visitorId: getVisitorId(),
           website, // honeypot value (should be empty)
           elapsedMs: Date.now() - mountedAtRef.current,
+          turnstile: human || undefined,
         }),
       });
+      setTries((n) => n + 1);
       const data = (await res.json().catch(() => ({}))) as {
         status?: string;
         error?: string;
@@ -413,6 +420,8 @@ export function Mail({ id }: { id: string }) {
           </div>
         )}
       </div>
+
+      <Turnstile onToken={setHuman} again={tries} />
 
       {/* Honeypot — visually hidden + autocomplete off. Humans leave blank. */}
       <input

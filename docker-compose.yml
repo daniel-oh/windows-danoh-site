@@ -13,6 +13,10 @@ services:
       # Guestbook / contact notifications (lib/notify.ts). Optional: with
       # RESEND_API_KEY unset the wrapper is a no-op.
       - RESEND_API_KEY=${RESEND_API_KEY:-}
+      # Turnstile on the contact and guestbook forms. Off unless both are
+      # set. The widget must list danoh.com as a hostname first.
+      - TURNSTILE_SITE_KEY=${TURNSTILE_SITE_KEY:-}
+      - TURNSTILE_SECRET_KEY=${TURNSTILE_SECRET_KEY:-}
       - ADMIN_EMAIL=${ADMIN_EMAIL:-}
       # Admin bearer for /api/invite. Separate from ACCESS_CODE on purpose:
       # the visitor code must not double as the invite-minting credential.

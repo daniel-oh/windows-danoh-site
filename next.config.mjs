@@ -192,15 +192,17 @@ const CSP = [
   // cloudflareinsights: Cloudflare auto-injects its Web Analytics beacon
   // at the edge; without the allowance every pageview logs a CSP error
   // and the zone's RUM data collects nothing.
-  "script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' https://*.i.posthog.com https://us-assets.i.posthog.com https://eu-assets.i.posthog.com https://analytics.wuxiamaxxing.com https://js.stripe.com https://static.cloudflareinsights.com",
+  "script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' https://*.i.posthog.com https://us-assets.i.posthog.com https://eu-assets.i.posthog.com https://analytics.wuxiamaxxing.com https://js.stripe.com https://static.cloudflareinsights.com https://challenges.cloudflare.com",
   "style-src 'self' 'unsafe-inline'",
   // 98.css (self-hosted at /vendor/98.css) loads ms_sans_serif.woff2
   // from the same origin inside generated-program iframes — covered by
   // 'self'.
   "font-src 'self' data:",
   "img-src 'self' data: blob: https:",
-  "connect-src 'self' https://*.i.posthog.com https://us.i.posthog.com https://eu.i.posthog.com https://api.stripe.com https://analytics.wuxiamaxxing.com https://cloudflareinsights.com",
-  "frame-src 'self' blob: data:",
+  "connect-src 'self' https://*.i.posthog.com https://us.i.posthog.com https://eu.i.posthog.com https://api.stripe.com https://analytics.wuxiamaxxing.com https://cloudflareinsights.com https://challenges.cloudflare.com",
+  // challenges.cloudflare.com (here and in script-src / connect-src): the
+  // Turnstile check on the contact and guestbook forms, when switched on.
+  "frame-src 'self' blob: data: https://challenges.cloudflare.com",
   "worker-src 'self' blob:",
   "object-src 'none'",
   "base-uri 'self'",

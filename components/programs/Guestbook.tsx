@@ -1,5 +1,6 @@
 "use client";
 
+import { Turnstile } from "@/components/Turnstile";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { getVisitorId } from "@/lib/visitorId";
 
@@ -35,6 +36,9 @@ export function Guestbook() {
   const [submitting, setSubmitting] = useState(false);
   const [feedback, setFeedback] = useState<string | null>(null);
   const [honeypot, setHoneypot] = useState("");
+  // Turnstile token and a counter that asks for a fresh one per attempt.
+  const [human, setHuman] = useState("");
+  const [tries, setTries] = useState(0);
   const mountedAtRef = useRef<number>(Date.now());
 
   const load = useCallback(async () => {
@@ -75,8 +79,10 @@ export function Guestbook() {
           visitorId: getVisitorId(),
           website: honeypot, // bot trap; human-invisible field
           elapsedMs: Date.now() - mountedAtRef.current,
+          turnstile: human || undefined,
         }),
       });
+      setTries((n) => n + 1);
       const data = (await res.json()) as { status?: string; error?: string };
       if (!res.ok) {
         setFeedback(data.error || "Something went wrong.");
@@ -143,6 +149,7 @@ export function Guestbook() {
             overflow: "hidden",
           }}
         >
+          <Turnstile onToken={setHuman} again={tries} />
           <label htmlFor="gb-website">Website (leave blank)</label>
           <input
             id="gb-website"

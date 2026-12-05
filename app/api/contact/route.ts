@@ -2,6 +2,7 @@ import { adminEmail, canSendEmail, notifyAdmin, sendEmail } from "@/lib/notify";
 import { renderContactNotice, renderVisitorReceipt } from "@/lib/email/templates";
 import { getClientIP, rateLimitKey } from "@/lib/api/clientIP";
 import { parseJson, requireJson } from "@/lib/api/json";
+import { verifyTurnstile } from "@/lib/turnstile";
 import {
   createLastSeenBucket,
   createRateLimitBucket,
@@ -90,6 +91,7 @@ export async function POST(req: Request) {
     visitorId,
     website, // honeypot
     elapsedMs,
+    turnstile,
   } = (body ?? {}) as {
     name?: unknown;
     replyTo?: unknown;
@@ -98,6 +100,7 @@ export async function POST(req: Request) {
     visitorId?: unknown;
     website?: unknown;
     elapsedMs?: unknown;
+    turnstile?: unknown;
   };
 
   const ip = getClientIP(req);
@@ -110,6 +113,13 @@ export async function POST(req: Request) {
   if (typeof elapsedMs === "number" && elapsedMs < MIN_ELAPSED_MS) {
     console.warn("[contact] too-fast submit", { ip, elapsedMs });
     return Response.json({ status: "sent" });
+  }
+  if (!(await verifyTurnstile(turnstile, ip))) {
+    console.warn("[contact] turnstile failed", { ip });
+    return Response.json(
+      { error: "The check that this is a person did not pass. Try again in a moment." },
+      { status: 403 },
+    );
   }
 
   if (!isValidVisitor(visitorId)) {
