@@ -71,7 +71,7 @@ export function Resume() {
           title="Site Reliability Engineer, Consultant"
           dates="2019 · 2021"
           // one employer in practice: the firm was acquired, the work did not change
-          note="Joined as 10th Magnitude, a boutique Chicago cloud consultancy, before Avanade acquired it. Same consulting work throughout."
+          note="Joined as 10th Magnitude, a boutique Chicago cloud consultancy, before it was acquired. Same consulting work throughout."
         >
           <li>Led a healthcare client&apos;s <strong>72 teams</strong> onto self-serve Azure with Terraform Enterprise.</li>
         </Job>
