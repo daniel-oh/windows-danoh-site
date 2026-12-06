@@ -45,18 +45,35 @@ void main(){
     float fi = float(i), reach = u_reach[i] * u_power, pull = u_pull[i];
     float rr = clamp(r / max(reach, .001), 0., 1.2);
     // the path wanders more the further it gets from the core; crackle is the fine jitter on top
-    float wig = (fbm(vec2(r * 3.2 - t * 1.5, fi * 7.3 + t * .35)) - .5) * 1.5 * rr;
-    wig += (noise(vec2(r * 17. - t * 8., fi * 11.)) - .5) * .24 * rr * (1. - u_calm);
-    float d = abs(adiff(th, u_ang[i] + wig * (1. - .55 * pull))) * r;
-    // thicker toward the glass, as a real tendril is; a touch makes one fat and bright
-    float w = (.004 + .006 * rr) * (1. + 1.8 * pull) + .006 * u_burst;
-    float along = smoothstep(reach + .01, reach - .02, r) * smoothstep(.02, .09, r);
+    // The wander is pinned at both ends: zero at the core and zero again where the tendril lands,
+    // so every one arrives exactly at its contact point instead of stopping short beside it.
+    float env = rr * (1. - pow(smoothstep(.55, 1., rr), 1.5));
+    float wig = (fbm(vec2(r * 3.2 - t * 1.5, fi * 7.3 + t * .35)) - .5) * 1.9 * env;
+    wig += (noise(vec2(r * 17. - t * 8., fi * 11.)) - .5) * .3 * env * (1. - u_calm);
+    float path = u_ang[i] + wig * (1. - .55 * pull);
+    float d = abs(adiff(th, path)) * r;
+    // thicker toward the glass, flaring into a foot where it meets it; a touch makes one fat and bright
+    // (the foot only where the end is on the glass: a fat strand ending in mid-air is cut square, and that edge reads as a ring)
+    float onGlass = smoothstep(R - .05, R - .005, reach);
+    float w = (.004 + .006 * rr + .012 * smoothstep(.86, 1., rr) * onGlass) * (1. + 1.1 * pull) + .004 * u_burst;
+    float along = smoothstep(reach + .014, reach - mix(.05, .01, onGlass), r) * smoothstep(.02, .09, r);
+    // a fork that comes and goes: it leaves the tendril past halfway and lands a little to one side
+    float side = hash(vec2(fi, 3.)) < .5 ? -1. : 1.;
+    float gate = smoothstep(.42, .62, noise(vec2(t * .45, fi * 9.))) * (1. - pull) * (1. - u_calm);
+    float d2 = abs(adiff(th, path + side * .2 * smoothstep(.45, 1., rr))) * r;
+    float w2 = w * .6; float line2 = w2 / (d2 + w2 * .5);
+    arcs += along * gate * smoothstep(.45, .6, rr) * line2 * line2 * .55;
     float flick = mix(.72 + .28 * noise(vec2(t * 13. + fi * 5., fi)), 1., u_calm);
     float line = w / (d + w * .5);
-    float halo = .02 / (d + .02);                                         // the soft glow round each tendril
-    arcs += along * flick * (line * line * (1. + 1.6 * pull) + halo * halo * .12 * (1. + 2. * pull));
-    vec2 end = reach * vec2(cos(u_ang[i]), sin(u_ang[i]));
-    vec2 e = uv - end; contact += (1. + 5. * pull) / (dot(e, e) * 900. + 1.) * smoothstep(.6, 1., u_power);
+    // the soft glow round each tendril, measured as from a capsule: past the tip it rounds off instead of being cut
+    float halo = .02 / (length(vec2(d, max(r - reach, 0.))) + .02);
+    float soft = smoothstep(.02, .09, r);
+    arcs += flick * (along * line * line * (1. + 1.6 * pull) + soft * halo * halo * .12 * (1. + 2. * pull));
+    // where it lands: a glow spread along the glass, or a round spark under a fingertip inside it
+    float da = adiff(th, u_ang[i]) * r, dr = r - reach;
+    // (spread only when the end is actually on the glass: a half-pulled tendril ends in mid-air, and a spread glow there draws an arc)
+    contact += (1. + 5. * pull) / (da * da * mix(900., 240., onGlass) + dr * dr * mix(900., 2400., onGlass) + 1.) * smoothstep(.6, 1., u_power);
+    contact += gate * onGlass * .5 / (pow(adiff(th, u_ang[i] + side * .2) * r, 2.) * 400. + dr * dr * 2400. + 1.) * smoothstep(.6, 1., u_power);
   }
   float core = .06 / (r * r * 7. + .06) + .5 * exp(-r * r * 260.);
   vec3 gas = u_core * core * (.75 + .5 * fbm(vec2(th * 2. + t * .7, r * 6. - t * 1.6)));
@@ -70,6 +87,8 @@ void main(){
   col += u_rim * exp(-abs(r - R) * 140.) * .55;
   vec2 h = (uv - vec2(-.34, .4)) * vec2(1., 1.7); col += vec3(1.) * exp(-dot(h, h) * 38.) * inside * .3;
   col += u_arc * .07 / (1. + pow(max(r - R, 0.) * 8., 2.)) * (1. - inside) * u_power;   // light spilling into the room
+  // the surface it stands on: a faint pool of its own light just under the glass
+  vec2 fl = vec2(uv.x, uv.y + R + .09); col += u_arc * .09 * exp(-(fl.x * fl.x * 5. + fl.y * fl.y * 160.)) * u_power * (1. + u_burst);
   col = 1. - exp(-col * 1.5);
   o = vec4(col, 1.);
 }`;
@@ -82,7 +101,14 @@ export function Plasma({ id }: { id: string }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [theme, setTheme] = useState(0);
   const [failed, setFailed] = useState(false);
-  const [hint, setHint] = useState("Touch the glass. Press to discharge.");
+  const HINT = "Touch the glass. Press to discharge.";
+  const [hint, setHint] = useState(HINT);
+  // "Zap." is a moment, not a state: the instruction comes back after it
+  useEffect(() => {
+    if (hint === HINT) return;
+    const t = setTimeout(() => setHint(HINT), 1400);
+    return () => clearTimeout(t);
+  }, [hint]);
   const live = useRef({ theme: 0, motion: true, ptr: { x: 0, y: 0 }, target: 0, touch: 0, pressed: false, burst: 0, visible: true, minimized: false });
 
   useEffect(() => { live.current.theme = theme; }, [theme]);
