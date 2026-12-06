@@ -489,7 +489,7 @@ const contentByKey = {
           systems at Allstate.
         </p>
         <p>
-          I also build things on the side. Michigan Engineering. Three Azure Expert certifications.
+          Michigan Engineering. Three Azure Expert certifications.
         </p>
         <div className={styles.buttonGroup} style={{ marginTop: 12 }}>
           <button onClick={openResume}>View Full Resume</button>

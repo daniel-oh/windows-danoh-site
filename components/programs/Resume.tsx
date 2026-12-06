@@ -34,7 +34,7 @@ export function Resume() {
 
       <Section title="PROFILE">
         <p style={{ marginBottom: 8 }}>
-          Senior platform engineer in cybersecurity, 10+ years across AWS, Azure, and GCP. At Nike I build self-service security platforms that let teams ship secure by default. I also build <strong>Floeberg</strong> on the side.
+          Senior platform engineer in cybersecurity, 10+ years across AWS, Azure, and GCP. At Nike I build self-service security platforms that let teams ship secure by default.
         </p>
       </Section>
 
