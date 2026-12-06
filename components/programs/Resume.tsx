@@ -161,10 +161,11 @@ function Job({
         <div>
           <strong>{company}</strong> · {location}
           <div className={styles.jobTitle}>{title}</div>
-          {note && <div className={styles.jobNote}>{note}</div>}
         </div>
         <div className={styles.jobDates}>{dates}</div>
       </div>
+      {/* after the header, not inside it: on a phone the dates drop under the title, and must not land under the note */}
+      {note && <div className={styles.jobNote}>{note}</div>}
       <ul className={styles.jobBullets}>{children}</ul>
     </div>
   );
