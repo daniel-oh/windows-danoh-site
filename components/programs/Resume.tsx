@@ -47,8 +47,8 @@ export function Resume() {
         >
           <li>Built the GitOps infrastructure on <strong>Argo CD</strong> that lets <strong>Wiz</strong> auto-remediate cloud security findings.</li>
           <li>Secured <strong>500+ AWS accounts</strong> with self-service <strong>Crossplane</strong> setups that come out compliant and tuned.</li>
-          <li>Launched a <strong>Slack</strong> security assistant on <strong>Databricks</strong> AI agents that anyone can ask for tips.</li>
           <li>Saved <strong>$150K+ a year</strong> by replacing vendor tools and tuning Kubernetes clusters.</li>
+          <li>Launched a <strong>Slack</strong> security assistant on <strong>Databricks</strong> AI agents that anyone can ask for tips.</li>
           <li>Protected <strong>100+ global endpoints</strong> with self-service Azure WAF, blocking <strong>10,000+ bot attacks</strong> a day.</li>
           <li>Built shared infrastructure for <strong>10+ teams</strong>, from a Databricks lakehouse to Terraform modules.</li>
         </Job>
@@ -74,7 +74,10 @@ export function Resume() {
           note="Joined as 10th Magnitude, a boutique Chicago cloud consultancy, before it was acquired. Same consulting work throughout."
         >
           {/* the name links to the public announcement of the program; it supports the scale, the teams are the claim */}
-          <li>Led <strong>72 engineering teams</strong> at <a className={styles.ref} href="https://newsroom.accenture.com/news/2021/kaiser-permanente-accelerates-its-use-of-cloud-in-strategic-collaboration-with-accenture-and-microsoft" target="_blank" rel="noopener noreferrer">Kaiser Permanente</a> (<strong>12.4M members</strong>) onto self-serve Azure with Terraform Enterprise.</li>
+          <li>Platform architect for <a className={styles.ref} href="https://newsroom.accenture.com/news/2021/kaiser-permanente-accelerates-its-use-of-cloud-in-strategic-collaboration-with-accenture-and-microsoft" target="_blank" rel="noopener noreferrer">Kaiser Permanente</a> (<strong>12.4M members</strong>), moving <strong>72 engineering teams</strong> from IBM Bluemix to Azure.</li>
+          <li>Built self-serve provisioning with <strong>ServiceNow</strong>, <strong>Terraform Enterprise</strong> and GitHub Actions for every team.</li>
+          <li>Led Zoro&apos;s (Grainger) move from a monolithic AWS app to microservices on <strong>Kubernetes</strong> on Google Cloud.</li>
+          <li>Founded a DevOps Community of Practice at a client, bringing Gitflow and 12-factor practices into daily work.</li>
         </Job>
 
         <Job
@@ -84,6 +87,7 @@ export function Resume() {
           dates="2017 · 2019"
         >
           <li>Shipped a production serverless iOS app for cybersecurity and fraud detection on AWS.</li>
+          <li>Ran triage as Scrum Master for <strong>20+ developers</strong> across three product lines.</li>
         </Job>
       </Section>
 
@@ -110,8 +114,7 @@ export function Resume() {
           <li><strong>Cloud</strong> · Amazon Web Services (AWS), multi-account AWS, Microsoft Azure, Google Cloud Platform (GCP)</li>
           <li><strong>Security and compliance</strong> · Wiz (CNAPP, CSPM), auto-remediation, vulnerability management, Snyk, Trivy, SOC 2, HIPAA</li>
           <li><strong>Platform and IaC</strong> · Kubernetes, AKS, Crossplane, Infrastructure as Code (IaC), Terraform, Terragrunt, Helm, Ansible</li>
-          <li><strong>CI/CD and GitOps</strong> · GitOps, Argo CD (ArgoCD), GitHub Actions, Jenkins, Harness CD</li>
-          <li><strong>Observability</strong> · Datadog, OpenTelemetry, incident response, on-call, change management</li>
+          <li><strong>Delivery and operations</strong> · Argo CD, GitHub Actions, Jenkins, Harness CD, Datadog, OpenTelemetry, incident response</li>
           <li><strong>Data, AI, and code</strong> · Databricks, AI agents, Claude API, Python, TypeScript, Bash, Swift</li>
         </ul>
       </Section>

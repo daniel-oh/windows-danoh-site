@@ -79,25 +79,25 @@
   .sep { color: #999; margin: 0 5px; }
 
   /* ---- Sections ---- */
-  section { margin-top: 13px; }
+  section { margin-top: 8px; }
   h2 {
     font-size: 9.2pt;
     font-weight: bold;
     letter-spacing: 2.5px;
     color: #008080;
     text-transform: uppercase;
-    padding-bottom: 3px;
+    padding-bottom: 2px;
     border-bottom: 1px solid #c0c0c0;
-    margin-bottom: 7px;
+    margin-bottom: 5px;
   }
 
-  .tagline { font-style: italic; font-size: 10pt; margin-bottom: 5px; color: #000; }
+  .tagline { font-style: italic; font-size: 10pt; margin-bottom: 3px; color: #000; }
 
   ul { list-style: none; }
   li {
     padding-left: 13px;
     position: relative;
-    margin-bottom: 2.5px;
+    margin-bottom: 1.6px;
   }
   li::before {
     content: "";
@@ -111,19 +111,19 @@
   .edunote { color: #555; font-size: 8.8pt; margin-top: 5px; }
 
   /* ---- Jobs ---- */
-  .job { margin-bottom: 10px; break-inside: avoid-page; }
+  .job { margin-bottom: 7px; break-inside: avoid-page; }
   .jobhead { display: flex; justify-content: space-between; align-items: baseline; }
   .jobhead .co { font-weight: bold; font-size: 10pt; }
   .jobhead .loc { color: #777; font-weight: normal; font-size: 8.8pt; margin-left: 7px; }
   .jobhead .dates { color: #777; font-size: 8.8pt; white-space: nowrap; }
   .ref { color: inherit; text-decoration: underline; text-decoration-color: #000080; text-underline-offset: 1.5px; }
   .jobnote { color: #777; font-size: 8.4pt; font-style: italic; margin-top: 1px; }
-  .jobrole { font-style: italic; color: #333; margin: 1px 0 4px; }
+  .jobrole { font-style: italic; color: #333; margin: 1px 0 3px; }
 
   b { font-weight: bold; }
 
   /* ---- Ventures ---- */
-  .venture { margin-bottom: 4px; padding-left: 13px; position: relative; }
+  .venture { margin-bottom: 2.5px; padding-left: 13px; position: relative; }
   .venture::before {
     content: "";
     position: absolute;
@@ -184,8 +184,8 @@
       <ul>
         <li>Built the GitOps infrastructure on <b>Argo CD</b> that lets <b>Wiz</b> auto-remediate cloud security findings.</li>
         <li>Secured <b>500+ AWS accounts</b> with self-service <b>Crossplane</b> setups that come out compliant and tuned.</li>
-        <li>Launched a <b>Slack</b> security assistant on <b>Databricks</b> AI agents that anyone can ask for tips.</li>
         <li>Saved <b>$150K+ a year</b> by replacing vendor tools and tuning Kubernetes clusters.</li>
+        <li>Launched a <b>Slack</b> security assistant on <b>Databricks</b> AI agents that anyone can ask for tips.</li>
         <li>Protected <b>100+ global endpoints</b> with self-service Azure WAF, blocking <b>10,000+ bot attacks</b> a day.</li>
         <li>Built shared infrastructure for <b>10+ teams</b>, from a Databricks lakehouse to Terraform modules.</li>
       </ul>
@@ -205,7 +205,10 @@
       <div class="jobrole">Site Reliability Engineer, Consultant</div>
       <div class="jobnote">Joined as 10th Magnitude, a boutique Chicago cloud consultancy, before it was acquired. Same consulting work throughout.</div>
       <ul>
-        <li>Led <b>72 engineering teams</b> at <a class="ref" href="https://newsroom.accenture.com/news/2021/kaiser-permanente-accelerates-its-use-of-cloud-in-strategic-collaboration-with-accenture-and-microsoft">Kaiser Permanente</a> (<b>12.4M members</b>) onto self-serve Azure with Terraform Enterprise.</li>
+        <li>Platform architect for <a class="ref" href="https://newsroom.accenture.com/news/2021/kaiser-permanente-accelerates-its-use-of-cloud-in-strategic-collaboration-with-accenture-and-microsoft">Kaiser Permanente</a> (<b>12.4M members</b>), moving <b>72 engineering teams</b> from IBM Bluemix to Azure.</li>
+        <li>Built self-serve provisioning with <b>ServiceNow</b>, <b>Terraform Enterprise</b> and GitHub Actions for every team.</li>
+        <li>Led Zoro&#x27;s (Grainger) move from a monolithic AWS app to microservices on <b>Kubernetes</b> on Google Cloud.</li>
+        <li>Founded a DevOps Community of Practice at a client, bringing Gitflow and 12-factor practices into daily work.</li>
       </ul>
     </div>
     <div class="job">
@@ -213,6 +216,7 @@
       <div class="jobrole">DevOps Engineer, Technology Leadership Program</div>
       <ul>
         <li>Shipped a production serverless iOS app for cybersecurity and fraud detection on AWS.</li>
+        <li>Ran triage as Scrum Master for <b>20+ developers</b> across three product lines.</li>
       </ul>
     </div>
   </section>
@@ -236,8 +240,7 @@
       <li><b>Cloud</b> · Amazon Web Services (AWS), multi-account AWS, Microsoft Azure, Google Cloud Platform (GCP)</li>
       <li><b>Security and compliance</b> · Wiz (CNAPP, CSPM), auto-remediation, vulnerability management, Snyk, Trivy, SOC 2, HIPAA</li>
       <li><b>Platform and IaC</b> · Kubernetes, AKS, Crossplane, Infrastructure as Code (IaC), Terraform, Terragrunt, Helm, Ansible</li>
-      <li><b>CI/CD and GitOps</b> · GitOps, Argo CD (ArgoCD), GitHub Actions, Jenkins, Harness CD</li>
-      <li><b>Observability</b> · Datadog, OpenTelemetry, incident response, on-call, change management</li>
+      <li><b>Delivery and operations</b> · Argo CD, GitHub Actions, Jenkins, Harness CD, Datadog, OpenTelemetry, incident response</li>
       <li><b>Data, AI, and code</b> · Databricks, AI agents, Claude API, Python, TypeScript, Bash, Swift</li>
     </ul>
   </section>
