@@ -35,6 +35,7 @@ export type Program =
   | { type: "recycle" }
   | { type: "glass" }
   | { type: "camera" }
+  | { type: "plasma" }
   | { type: "sampler"; loadPath?: string }
   | { type: "picture"; path: string };
 

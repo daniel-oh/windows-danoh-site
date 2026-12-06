@@ -60,6 +60,7 @@ const RECYCLE_ICON_ID = "__recycle__";
 const GLASS_ICON_ID = "__glass__";
 const CAMERA_ICON_ID = "__camera__";
 const SAMPLER_ICON_ID = "__sampler__";
+const PLASMA_ICON_ID = "__plasma__";
 // Not a program: a shortcut to the commercial site, work.danoh.com.
 const WORK_ICON_ID = "__work__";
 
@@ -114,6 +115,7 @@ function getDefaultPositions(programs: ProgramEntry[], existing: IconPositions):
   if (!positions[GLASS_ICON_ID]) placeInFirstFree(GLASS_ICON_ID);
   if (!positions[CAMERA_ICON_ID]) placeInFirstFree(CAMERA_ICON_ID);
   if (!positions[SAMPLER_ICON_ID]) placeInFirstFree(SAMPLER_ICON_ID);
+  if (!positions[PLASMA_ICON_ID]) placeInFirstFree(PLASMA_ICON_ID);
   if (!positions[WORK_ICON_ID]) placeInFirstFree(WORK_ICON_ID);
 
   // Programs (Snake.exe, anything generated) stack under the built-ins.
@@ -209,6 +211,7 @@ export const Desktop = () => {
   const openGlass = useCallback(() => openProgram("glass"), []);
   const openCamera = useCallback(() => openProgram("camera"), []);
   const openSampler = useCallback(() => openProgram("sampler"), []);
+  const openPlasma = useCallback(() => openProgram("plasma"), []);
   const openWork = useCallback(() => openWorkSite("desktop"), []);
 
   // Right-click / long-press the empty desktop → the classic Win98
@@ -249,6 +252,7 @@ export const Desktop = () => {
       GLASS_ICON_ID,
       CAMERA_ICON_ID,
       SAMPLER_ICON_ID,
+      PLASMA_ICON_ID,
       WORK_ICON_ID,
     ])
       place(id);
@@ -408,6 +412,18 @@ export const Desktop = () => {
         position={shownPositions[SAMPLER_ICON_ID] || { col: 0, row: 5 }}
         placed={!!shownPositions[SAMPLER_ICON_ID]}
         onMove={(col, row) => moveIcon(SAMPLER_ICON_ID, col, row)}
+        mobile={mobile}
+      />
+      <BuiltInIcon
+        id={PLASMA_ICON_ID}
+        name="Plasma"
+        icon="/icons/plasma.png"
+        onOpen={openPlasma}
+        isSelected={selectedIcon === PLASMA_ICON_ID}
+        onSelect={() => setSelectedIcon(PLASMA_ICON_ID)}
+        position={shownPositions[PLASMA_ICON_ID] || { col: 1, row: 0 }}
+        placed={!!shownPositions[PLASMA_ICON_ID]}
+        onMove={(col, row) => moveIcon(PLASMA_ICON_ID, col, row)}
         mobile={mobile}
       />
       <BuiltInIcon

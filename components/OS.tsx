@@ -646,6 +646,7 @@ function StartMenu() {
     { label: "Minesweeper", programType: "minesweeper", cb: () => openProgram("minesweeper") },
     { label: "Glass", programType: "glass", cb: () => openProgram("glass") },
     { label: "Camera", programType: "camera", cb: () => openProgram("camera") },
+    { label: "Plasma", programType: "plasma", cb: () => openProgram("plasma") },
     { label: "Sampler", programType: "sampler", cb: () => openProgram("sampler") },
     // Utility
     { label: "Explorer", programType: "explorer", separatorBefore: true, cb: () => openProgram("explorer") },

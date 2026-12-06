@@ -38,6 +38,7 @@ export type ProgramKey =
   | "shortcuts"
   | "recycle"
   | "glass"
+  | "plasma"
   | "camera"
   | "sampler";
 
@@ -110,6 +111,13 @@ export const PROGRAMS: Record<ProgramKey, ProgramDef> = {
     program: { type: "glass" },
     size: { width: 360, height: 240 },
     icon: "/icons/glass.png",
+  },
+  plasma: {
+    title: "Plasma",
+    program: { type: "plasma" },
+    // square glass plus the toolbar and status bar
+    size: { width: 400, height: 470 },
+    icon: "/icons/plasma.png",
   },
   camera: {
     title: "Camera",

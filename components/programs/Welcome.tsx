@@ -124,6 +124,17 @@ const LoopingLogo = () => {
 // The Welcome window's changelog, newest first.
 const UPDATES: { date: string; title: string; body: React.ReactNode }[] = [
   {
+    date: "Dec 6, 2026",
+    title: "Plasma, and a new Blog icon",
+    body: (
+      <>
+        Plasma is a glass globe of charge on the desktop. Touch the glass and
+        the filaments follow you; press to discharge. The Blog icon is a
+        notebook now.
+      </>
+    ),
+  },
+  {
     date: "Nov 20, 2026",
     title: "Now building, and a one-page resume",
     body: (

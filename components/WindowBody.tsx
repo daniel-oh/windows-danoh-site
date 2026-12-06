@@ -73,6 +73,10 @@ const Glass = dynamic(
   () => import("./programs/Glass").then((m) => m.Glass),
   { loading }
 );
+const Plasma = dynamic(
+  () => import("./programs/Plasma").then((m) => m.Plasma),
+  { loading }
+);
 const Camera = dynamic(
   () => import("./programs/Camera").then((m) => m.Camera),
   { loading }
@@ -156,6 +160,8 @@ export const WindowBody = memo(function WindowBody({
       return <Glass />;
     case "camera":
       return <Camera id={id} />;
+    case "plasma":
+      return <Plasma id={id} />;
     case "sampler":
       return <Sampler id={id} />;
     case "picture":
