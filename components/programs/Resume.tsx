@@ -73,7 +73,8 @@ export function Resume() {
           // one employer in practice: the firm was acquired, the work did not change
           note="Joined as 10th Magnitude, a boutique Chicago cloud consultancy, before it was acquired. Same consulting work throughout."
         >
-          <li>Led a healthcare client&apos;s <strong>72 teams</strong> onto self-serve Azure with Terraform Enterprise.</li>
+          {/* the name links to the public announcement of the program; it supports the scale, the teams are the claim */}
+          <li>Led <strong>72 engineering teams</strong> at <a className={styles.ref} href="https://newsroom.accenture.com/news/2021/kaiser-permanente-accelerates-its-use-of-cloud-in-strategic-collaboration-with-accenture-and-microsoft" target="_blank" rel="noopener noreferrer">Kaiser Permanente</a> (<strong>12.4M members</strong>) onto self-serve Azure with Terraform Enterprise.</li>
         </Job>
 
         <Job

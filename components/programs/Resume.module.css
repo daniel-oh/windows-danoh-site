@@ -237,3 +237,16 @@
   font-style: italic;
   color: #555;
 }
+
+/* A source for a claim, inside a bullet: reads as text, underlined just enough to show it opens. */
+.ref {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: #000080;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+@media (hover: hover) {
+  .ref:hover { color: #000080; }
+}
+.ref:focus-visible { outline: 1px dotted #000; outline-offset: 1px; }
