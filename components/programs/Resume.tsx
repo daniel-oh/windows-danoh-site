@@ -70,6 +70,8 @@ export function Resume() {
           location="Chicago, IL"
           title="Site Reliability Engineer, Consultant"
           dates="2019 · 2021"
+          // one employer in practice: the firm was acquired, the work did not change
+          note="Joined as 10th Magnitude, a boutique Chicago cloud consultancy, before Avanade acquired it. Same consulting work throughout."
         >
           <li>Led a healthcare client&apos;s <strong>72 teams</strong> onto self-serve Azure with Terraform Enterprise.</li>
         </Job>
@@ -138,12 +140,15 @@ function Job({
   location,
   title,
   dates,
+  note,
   children,
 }: {
   company: string;
   location: string;
   title: string;
   dates: string;
+  /** a quiet line of context under the title, e.g. an acquisition */
+  note?: string;
   children: React.ReactNode;
 }) {
   return (
@@ -152,6 +157,7 @@ function Job({
         <div>
           <strong>{company}</strong> · {location}
           <div className={styles.jobTitle}>{title}</div>
+          {note && <div className={styles.jobNote}>{note}</div>}
         </div>
         <div className={styles.jobDates}>{dates}</div>
       </div>

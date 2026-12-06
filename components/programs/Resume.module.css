@@ -229,3 +229,11 @@
     padding: 0 2px;
   }
 }
+
+/* Context, not a credential: smaller and quieter than the title it sits under. */
+.jobNote {
+  margin-top: 2px;
+  font-size: 0.85em;
+  font-style: italic;
+  color: #555;
+}
