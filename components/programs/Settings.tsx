@@ -164,7 +164,8 @@ export function Settings({ id }: { id: string }) {
       <DirectorySection />
 
       <DisplaySection />
-      <AnalyticsSection />
+      {/* the switch controls PostHog and nothing else: without a key it did nothing */}
+      {process.env.NEXT_PUBLIC_POSTHOG_KEY && <AnalyticsSection />}
 
       <button onClick={() => windowsDispatch({ type: "REMOVE", payload: id })} className={styles.submit}>
         Done

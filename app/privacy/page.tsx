@@ -3,6 +3,7 @@ import { buildMetadata } from "@/lib/buildMetadata";
 import { ExternalArrow } from "@/components/ExternalArrow";
 import { SkipLink } from "@/components/SkipLink";
 import { BreadcrumbLd } from "@/components/BreadcrumbLd";
+import { isLocal } from "@/lib/isLocal";
 import { PRIVACY_LAST_UPDATED } from "@/lib/legal";
 import { CaptionIcon } from "../blog/CaptionIcon";
 import styles from "../blog/blog.module.css";
@@ -13,6 +14,11 @@ export const metadata = buildMetadata({
     "Exactly what danoh.com collects, why, and how to opt out. Plain language, no boilerplate.",
   url: "https://danoh.com/privacy",
 });
+
+// The page follows the configuration, so it can't describe tracking that is
+// switched off: it spent months saying PostHog set cookies while its key was
+// blank. The value is inlined at build time, like the client's own check.
+const POSTHOG_ON = Boolean(process.env.NEXT_PUBLIC_POSTHOG_KEY);
 
 // Intentionally short. A legal wall of text on a personal site is a
 // signal that no one reads it — so I read it. If you want more detail
@@ -50,10 +56,23 @@ export default function Privacy() {
                 identifying.
               </li>
               <li>
-                Supabase session cookie: only set if you sign in with Google
-                (there&rsquo;s no public reason to; sign-in is for me as the
-                operator). Clears the moment you log off.
+                <code>lr_session</code> and <code>lr_has_session</code>{" "}
+                (cookies): only if you enter an access or invite code for the
+                AI programs. They keep you signed in for 24 hours.
               </li>
+              <li>
+                Your desktop: icon positions, settings, and any files or apps
+                you make. They stay in this browser. If you add your own
+                Anthropic key it stays here too, is sent only with your AI
+                requests, and is forgotten when you close the tab unless you
+                ask Settings to remember it.
+              </li>
+              {!isLocal() && (
+                <li>
+                  Supabase session cookie: only set if you sign in with
+                  Google. Clears the moment you log off.
+                </li>
+              )}
             </ul>
           </Section>
 
@@ -64,20 +83,30 @@ export default function Privacy() {
                 counts. No cookies, no individual tracking.
               </li>
               <li>
-                <strong>PostHog</strong>: event tracking (reactions, guestbook
-                submits, AI endpoint usage, client errors). Uses cookies. You
-                appear anonymous unless you log in, in which case events are
-                attached to your Supabase user ID.
+                <strong>Cloudflare Web Analytics</strong>: page load speed and
+                pageview counts, measured by a small script Cloudflare adds.
+                No cookies.
               </li>
+              {POSTHOG_ON && (
+                <li>
+                  <strong>PostHog</strong>: event tracking (reactions,
+                  guestbook submits, AI endpoint usage, client errors). Uses
+                  cookies. You appear anonymous unless you log in.
+                </li>
+              )}
             </ul>
             <p>
-              Both exist so I can tell whether features are useful and whether
-              something is silently broken. The easiest opt-out is the toggle
-              in <strong>Settings &rarr; Analytics</strong>, which turns
-              PostHog off for you on the spot. Plausible is cookieless and
-              only counts aggregate pageviews, so there&rsquo;s nothing
-              personal to opt out of; if you&rsquo;d rather block both at the
-              network level, any standard ad blocker does it.
+              They exist so I can tell whether pages are useful and whether
+              something is slow or broken.{" "}
+              {POSTHOG_ON && (
+                <>
+                  The toggle in <strong>Settings &rarr; Analytics</strong>{" "}
+                  turns PostHog off for you on the spot.{" "}
+                </>
+              )}
+              Neither Plausible nor Cloudflare&rsquo;s counter sets a cookie.
+              If you&rsquo;d rather block them, any standard ad blocker does
+              it, and nothing on the site stops working.
             </p>
           </Section>
 
@@ -85,12 +114,15 @@ export default function Privacy() {
             <ul>
               <li>
                 <strong>Anthropic</strong>: prompts and responses when you use
-                the Run, Chat, or Help programs.
+                the Run, Chat, or Help programs, and guestbook messages, which an
+                AI check reads before they appear.
               </li>
-              <li>
-                <strong>Supabase</strong>: my operator auth session. No
-                visitor data unless you sign in.
-              </li>
+              {!isLocal() && (
+                <li>
+                  <strong>Supabase</strong>: sign-in sessions. No visitor data
+                  unless you sign in.
+                </li>
+              )}
               <li>
                 <strong>Resend</strong>: the contents of the Mail program form
                 and the guestbook notification, to deliver email to me.
@@ -150,11 +182,16 @@ export default function Privacy() {
                 Application &rarr; Storage &rarr; Clear site data.
               </li>
               <li>
-                Opt out of analytics: flip the toggle in{" "}
-                <strong>Settings &rarr; Analytics</strong> (one click, no
-                extensions). Or block the <code>plausible</code> and{" "}
-                <code>posthog</code> domains at the network level. uBlock /
-                Brave / Safari content blockers all do this by default.
+                Opt out of analytics:{" "}
+                {POSTHOG_ON && (
+                  <>
+                    flip the toggle in{" "}
+                    <strong>Settings &rarr; Analytics</strong>, or{" "}
+                  </>
+                )}
+                block <code>analytics.wuxiamaxxing.com</code> (my Plausible
+                server) and <code>static.cloudflareinsights.com</code> with a
+                content blocker such as uBlock Origin.
               </li>
               <li>
                 Delete a guestbook entry or request your data: open Mail and

@@ -7,5 +7,5 @@
 // content in components/programs/Resume.tsx changes.
 export const RESUME_LAST_UPDATED = "2026-11-20";
 
-export const PRIVACY_LAST_UPDATED = "2026-06-10";
+export const PRIVACY_LAST_UPDATED = "2026-12-22";
 export const TERMS_LAST_UPDATED = "2026-06-10";

@@ -125,6 +125,11 @@ const LoopingLogo = () => {
 const UPDATES: { date: string; title: string; body: React.ReactNode }[] = [
   {
     date: "Dec 22, 2026",
+    title: "The Recycle Bin shreds",
+    body: <>Empty the Recycle Bin and the last few things you threw away go through a paper shredder.</>,
+  },
+  {
+    date: "Dec 22, 2026",
     title: "IntelliYap joins Now building",
     body: <>IntelliYap turns the way your best people work into something the whole team can use. It sits with the other three in Welcome.</>,
   },
@@ -547,7 +552,7 @@ const contentByKey = {
             visitor would find interesting. Dates are the day it shipped. */}
         <div style={{ borderLeft: "2px solid #808080", paddingLeft: 14, marginTop: 8 }}>
           {UPDATES.map((u) => (
-            <div key={u.date} style={{ marginBottom: 12 }}>
+            <div key={u.title} style={{ marginBottom: 12 }}>
               <h3 style={{ margin: "0 0 2px", fontSize: "1rem" }}>{u.date}</h3>
               <p style={{ margin: "0 0 2px", fontWeight: "bold" }}>{u.title}</p>
               <p style={{ margin: 0 }}>{u.body}</p>
