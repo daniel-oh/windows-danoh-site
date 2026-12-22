@@ -6,7 +6,7 @@ import Link from "next/link";
 import styles from "./Welcome.module.css";
 import { Odometer } from "../Odometer";
 import check from "@/components/assets/check.png";
-import { workUrl } from "@/lib/workSite";
+import { openWorkSite } from "@/lib/workSite";
 import { newestPosts } from "@/content/blog/posts";
 import { createWindow } from "@/lib/createWindow";
 import { openProgram, PROGRAMS } from "@/lib/programs";
@@ -123,6 +123,11 @@ const LoopingLogo = () => {
 
 // The Welcome window's changelog, newest first.
 const UPDATES: { date: string; title: string; body: React.ReactNode }[] = [
+  {
+    date: "Dec 22, 2026",
+    title: "IntelliYap joins Now building",
+    body: <>IntelliYap turns the way your best people work into something the whole team can use. It sits with the other three in Welcome.</>,
+  },
   {
     date: "Dec 6, 2026",
     title: "Plasma, and a new Blog icon",
@@ -267,6 +272,13 @@ const openResume = () => openProgram("resume");
 // is a real link so keyboard and screen-reader users can open the site.
 const NOW_BUILDING = [
   {
+    name: "IntelliYap",
+    line: "Turns how your best people work into something the team can use",
+    href: "https://intelliyap.com",
+    image: "/now/intelliyap.jpg",
+    alt: "Screenshot of the IntelliYap homepage, the headline Turn your best work into a system beside a finished sales sheet",
+  },
+  {
     name: "Floeberg",
     line: "Takes an idea to research, a script, and scenes",
     href: "https://floeberg.com",
@@ -356,7 +368,7 @@ const contentByKey = {
         </p>
         <p>
           Need something designed, built or fixed?{" "}
-          <a href={workUrl("welcome")} target="_blank" rel="noopener noreferrer" style={{ color: "#000080" }}><strong>Work with me</strong></a>.
+          <button type="button" onClick={() => openWorkSite("welcome")}>Work with me</button>
         </p>
         <p style={{ fontSize: 11, color: "#444" }}>
           To try the AI, bring your own Anthropic API key in{" "}
