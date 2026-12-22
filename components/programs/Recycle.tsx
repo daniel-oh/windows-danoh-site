@@ -1,10 +1,17 @@
 "use client";
 
+import { useCallback, useState } from "react";
+import dynamic from "next/dynamic";
 import { alert } from "@/lib/alert";
 
 import { useAtom } from "jotai";
 import { recycleBinAtom, type RecycleBinEntry } from "@/state/recycleBin";
 import { createWindow } from "@/lib/createWindow";
+import { useMotionAllowed } from "@/lib/useMotionAllowed";
+import type { Sheet } from "@/components/fx/Shredder";
+
+const loadShredder = () => import("@/components/fx/Shredder").then((m) => m.Shredder);
+const Shredder = dynamic(loadShredder, { ssr: false, loading: () => null });
 
 function relTime(ms: number): string {
   const diff = Date.now() - ms;
@@ -19,6 +26,10 @@ function relTime(ms: number): string {
 
 export function Recycle() {
   const [entries, setEntries] = useAtom(recycleBinAtom);
+  const motion = useMotionAllowed();
+  // What the shredder shows: a copy, because the entries are gone by then.
+  const [sheets, setSheets] = useState<Sheet[] | null>(null);
+  const shredded = useCallback(() => setSheets(null), []);
 
   const restore = (entry: RecycleBinEntry) => {
     createWindow({
@@ -40,6 +51,8 @@ export function Recycle() {
   // cannot be undone.
   const empty = () => {
     const n = entries.length;
+    // Fetched while the question is on screen, so Delete doesn't wait for it.
+    if (motion) void loadShredder().catch(() => {});
     alert({
       alertId: "EMPTY_RECYCLE_BIN",
       title: "Confirm Empty Recycle Bin",
@@ -50,6 +63,9 @@ export function Recycle() {
           label: "Delete",
           callback: (close) => {
             close();
+            const copy = entries.map((e) => ({ id: e.binId, title: e.title, icon: e.icon }));
+            // If the code can't be fetched, the bin just empties.
+            if (motion) loadShredder().then(() => setSheets(copy)).catch(() => {});
             setEntries([]);
           },
         },
@@ -106,12 +122,16 @@ export function Recycle() {
           overflow: "auto",
           flex: 1,
           minHeight: 80,
+          position: "relative",
         }}
         aria-live="polite"
       >
+        {sheets && <Shredder sheets={sheets} onDone={shredded} />}
         {entries.length === 0 ? (
           <div
             style={{
+              // Still read out at once; shown when the paper is through.
+              opacity: sheets ? 0 : 1,
               padding: "24px 8px",
               fontSize: 12,
               color: "#444",

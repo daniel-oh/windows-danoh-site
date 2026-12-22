@@ -1,0 +1,136 @@
+/* The two halves meet at the slot. Feed (0 to 62%) is linear and identical in
+   both, so the cut edge lines up; after that the strips fall. RUN in
+   Shredder.tsx is the same 1050ms. */
+.machine {
+  --w: 156px;
+  --h: 132px;
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: calc(var(--h) + 8px) 22px minmax(0, 1fr);
+  justify-items: center;
+  overflow: hidden;
+  pointer-events: none;
+}
+.above,
+.below {
+  position: relative;
+  width: calc(var(--w) + 60px);
+  overflow: hidden;
+}
+.paper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  width: var(--w);
+  height: var(--h);
+  padding: 16px 10px;
+  background: #fff;
+  border: 1px solid #000;
+  color: #000;
+}
+.paper img {
+  image-rendering: pixelated;
+}
+.noIcon {
+  font-size: 26px;
+  line-height: 32px;
+}
+.title {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: bold;
+}
+.lines {
+  width: 100%;
+  flex: 1;
+  background: repeating-linear-gradient(#808080 0 1px, transparent 1px 7px);
+}
+.feed {
+  position: absolute;
+  left: 30px;
+  bottom: 0;
+  opacity: 0;
+  animation: feed 1050ms linear backwards;
+}
+.slot {
+  position: relative;
+  z-index: 1;
+  width: calc(var(--w) + 60px);
+  box-sizing: border-box;
+  background: #c0c0c0;
+  box-shadow:
+    inset -1px -1px #0a0a0a,
+    inset 1px 1px #fff,
+    inset -2px -2px #808080,
+    inset 2px 2px #dfdfdf;
+}
+.slot::before {
+  content: "";
+  position: absolute;
+  inset: 8px 24px;
+  background: #000;
+}
+.light {
+  position: absolute;
+  right: 9px;
+  top: 8px;
+  width: 6px;
+  height: 6px;
+  background: #0f0;
+  box-shadow: inset -1px -1px #080;
+}
+.sheet {
+  position: absolute;
+  left: 30px;
+  top: 0;
+}
+.strip {
+  position: absolute;
+  top: 0;
+  left: calc(var(--w) * var(--j) / var(--n));
+  width: calc(var(--w) / var(--n) - 2px);
+  height: var(--h);
+  overflow: hidden;
+  opacity: 0;
+  animation: strip 1050ms linear backwards;
+}
+.strip .paper {
+  margin-left: calc(var(--w) * var(--j) / var(--n) * -1);
+}
+@keyframes feed {
+  0% {
+    opacity: 1;
+    transform: none;
+  }
+  62%,
+  100% {
+    opacity: 1;
+    transform: translateY(var(--h));
+  }
+}
+@keyframes strip {
+  0% {
+    opacity: 1;
+    transform: translateY(calc(var(--h) * -1));
+  }
+  62% {
+    opacity: 1;
+    transform: none;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.5);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(var(--drop)) rotate(var(--turn));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .machine {
+    display: none;
+  }
+}
