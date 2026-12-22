@@ -285,3 +285,8 @@
     font-size: 10px;
   }
 }
+
+/* the one button here that starts a job: a full-size target under a thumb */
+@media (max-width: 768px), (pointer: coarse) {
+  .workButton { min-height: 44px; padding-inline: 18px; font-size: 14px; }
+}

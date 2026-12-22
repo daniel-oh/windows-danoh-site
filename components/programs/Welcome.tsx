@@ -278,28 +278,28 @@ const openResume = () => openProgram("resume");
 const NOW_BUILDING = [
   {
     name: "IntelliYap",
-    line: "Turns how your best people work into something the team can use",
+    line: "Turns expert knowledge into repeatable workflows",
     href: "https://intelliyap.com",
     image: "/now/intelliyap.jpg",
     alt: "Screenshot of the IntelliYap homepage, the headline Turn your best work into a system beside a finished sales sheet",
   },
   {
     name: "Floeberg",
-    line: "Takes an idea to research, a script, and scenes",
+    line: "Storyboards you build with the AI you already use",
     href: "https://floeberg.com",
     image: "/now/floeberg.jpg",
     alt: "Screenshot of the Floeberg homepage, an iceberg above a dark sea",
   },
   {
     name: "Kayrage",
-    line: "Side project for brand systems with AI",
+    line: "Hoodies and posters, each drawn from a real story",
     href: "https://kayrage.com",
     image: "/now/kayrage.jpg",
     alt: "Screenshot of the Kayrage homepage, a moth over a neon city at night",
   },
   {
     name: "FindMyFeels",
-    line: "Find words for what you're feeling",
+    line: "Find the words for what you're feeling",
     href: "https://findmyfeels.com",
     image: "/now/findmyfeels.jpg",
     alt: "Screenshot of the FindMyFeels homepage, feeling words beside a pale green card",
@@ -373,7 +373,7 @@ const contentByKey = {
         </p>
         <p>
           Need something designed, built or fixed?{" "}
-          <button type="button" onClick={() => openWorkSite("welcome")}>Work with me</button>
+          <button type="button" className={styles.workButton} onClick={() => openWorkSite("welcome")}>Work with me</button>
         </p>
         <p style={{ fontSize: 11, color: "#444" }}>
           To try the AI, bring your own Anthropic API key in{" "}
