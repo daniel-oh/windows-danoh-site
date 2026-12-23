@@ -61,3 +61,17 @@
     }
   }
 }
+
+/* Finger-sized rows on a phone, and the width to the name: the icon column
+ * was taking half the table. */
+@media (max-width: 768px), (pointer: coarse) {
+  .tableWrapper td {
+    height: 40px;
+    padding-inline: 8px;
+    font-size: 14px;
+  }
+  .tableWrapper th:first-child,
+  .tableWrapper td:first-child:not([colspan]) {
+    width: 48px;
+  }
+}

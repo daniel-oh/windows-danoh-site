@@ -247,7 +247,8 @@ export function BlogIndexContent({ posts }: { posts: BlogPost[] }) {
               setQuery("");
             }
           }}
-          placeholder="Filter by title, summary, or tag"
+          // Short enough for a 320px phone; the longer one was cut mid-word.
+          placeholder="Filter posts"
           className={styles.searchInput}
         />
         {filtering && (

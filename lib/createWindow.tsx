@@ -88,8 +88,9 @@ export function createWindow({
   // landscape) handles the full desktop metaphor fine and shouldn't be
   // locked to one window. Dialog-type programs stay small everywhere —
   // a full-screen gray void with a form in the top corner is the worst
-  // version of an alert.
-  const DIALOG_TYPES: ReadonlySet<string> = new Set(["alert", "run"]);
+  // version of an alert. Glass stays small too: it is for dragging over
+  // things, and a full-screen pane cannot be dragged or see past itself.
+  const DIALOG_TYPES: ReadonlySet<string> = new Set(["alert", "run", "glass"]);
   const narrow =
     typeof window !== "undefined" &&
     window.matchMedia("(max-width: 768px)").matches;

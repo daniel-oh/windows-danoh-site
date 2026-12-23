@@ -253,6 +253,11 @@ figcaption {
     min-height: 32px;
     font-size: 16px;
   }
+  /* 98.css pins the arrow to the top corner, right for its 21px box; in a
+   * box this tall it floated above the text. */
+  .window .window-body select {
+    background-position: right 2px center;
+  }
   /* Radios + checkboxes: expand the clickable area so the whole label
    * reads as the tap target. 98.css uses the sibling pattern
    * (input THEN label, the box drawn via `+ label::before`); the

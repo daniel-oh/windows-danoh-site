@@ -25,6 +25,7 @@ import { createWindow } from "@/lib/createWindow";
 import { PICTURE_FILE, seedPictures } from "@/lib/seedPictures";
 import { PROGRAMS } from "@/lib/programs";
 import { alert } from "@/lib/alert";
+import { useIsMobile } from "@/lib/useIsMobile";
 
 // Shared by every Explorer window, like the real clipboard: copy in one
 // window, paste in another.
@@ -187,6 +188,15 @@ export function Explorer({ id }: { id: string }) {
     } catch (error) {
       alert({ message: "Failed to create folder", icon: "x" });
     }
+  };
+
+  const mobile = useIsMobile();
+  // One tap opens on a phone, like the desktop icons; a tap only selected
+  // the row, and nothing said to tap twice. In a Save or Open picker a tap
+  // on a file still selects it, so nothing is overwritten by accident.
+  const handleRowClick = (path: string, isFolder: boolean) => {
+    if (mobile && !isRenaming && (isFolder || !action)) void handleDoubleClick(path);
+    else handleClick(path);
   };
 
   const handleClick = (path: string) => {
@@ -366,9 +376,11 @@ export function Explorer({ id }: { id: string }) {
       return (
         <tr
           key={key}
-          onDoubleClick={() => handleDoubleClick(itemPath)}
+          // off on a phone: the first tap may have moved to another folder, so
+          // the second would land on a row nobody chose
+          onDoubleClick={mobile ? undefined : () => handleDoubleClick(itemPath)}
           className={cx({ highlighted: selectedItem === itemPath })}
-          onClick={() => handleClick(itemPath)}
+          onClick={() => handleRowClick(itemPath, item.type === "folder")}
           // Rows were mouse-only: no way to select, open or rename from
           // the keyboard (including the Save/Open pickers). Enter opens,
           // Space selects, arrows move between rows.

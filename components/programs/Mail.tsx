@@ -466,8 +466,9 @@ export function Mail({ id }: { id: string }) {
         </button>
       </div>
 
-      <details style={{ marginTop: 4 }}>
-        <summary style={{ fontSize: 11, color: "#444", cursor: "pointer" }}>
+      <details style={{ marginTop: -4 }}>
+        {/* padded: 12px of text was the whole tap target */}
+        <summary style={{ fontSize: 11, color: "#444", cursor: "pointer", padding: "10px 0" }}>
           Prefer another way?
         </summary>
         <div

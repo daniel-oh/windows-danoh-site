@@ -935,7 +935,8 @@ input[type="search"].searchInput:focus-visible {
   color: #000080;
 }
 
-.relatedList {
+/* .body first: ".body ul" indents lists by 22px and outranks one class. */
+.body .relatedList {
   list-style: none;
   padding: 0;
   margin: 0;
@@ -1078,7 +1079,9 @@ input[type="search"].searchInput:focus-visible {
 
 @media (max-width: 768px), (pointer: coarse) {
   .page {
-    padding: 16px 8px 48px;
+    /* 16 under as well as over: with 48 the status bar stopped higher at
+     * the end of a post and covered half of the back-to-top button. */
+    padding: 16px 8px;
   }
   .body {
     padding: 16px 14px 20px;
@@ -1103,7 +1106,7 @@ input[type="search"].searchInput:focus-visible {
   .summary {
     font-size: 14px;
   }
-  .relatedList {
+  .body .relatedList {
     grid-template-columns: 1fr;
   }
   .tagLink,
@@ -1489,5 +1492,26 @@ input[type="search"].searchInput:focus-visible {
   .tocList:hover a:not(:hover) {
     filter: none;
     opacity: 1;
+  }
+}
+
+/* "press /" is no help without a keyboard. */
+.touchOnly {
+  display: none;
+}
+@media (max-width: 768px), (pointer: coarse) {
+  .touchOnly {
+    display: inline;
+  }
+  .keyboardOnly {
+    display: none;
+  }
+}
+
+/* At the end of a post the back-to-top button floats over the footer's
+ * last link: room for it to sit under the links instead. */
+@media (max-width: 768px), (pointer: coarse) {
+  .page:has(.backToTop) .footer {
+    padding-bottom: 44px;
   }
 }

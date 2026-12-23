@@ -479,3 +479,15 @@
     display: block;
   }
 }
+
+/* No keyboard, no key letters: on a touch-only device the pad's own name
+ * leads. (A tablet with a trackpad reports hover and keeps the letters.) */
+@media (hover: none) and (pointer: coarse) {
+  .padKey {
+    display: none;
+  }
+  .padName {
+    font-size: 13px;
+    font-weight: bold;
+  }
+}

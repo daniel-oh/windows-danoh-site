@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import styles from "./blog.module.css";
 import { getSearchStatus, subscribeSearchStatus } from "./searchStatus";
 
 // Explorer's status bar showed the FILTERED object count; two counts
@@ -37,5 +38,11 @@ export function StatusBarHint() {
     () => null
   );
   const topics = status?.topics ?? [];
-  return <>{topics.length ? `topic: ${topics.join(" + ")}` : "press / to search"}</>;
+  if (topics.length) return <>{`topic: ${topics.join(" + ")}`}</>;
+  return (
+    <>
+      <span className={styles.keyboardOnly}>press / to search</span>
+      <span className={styles.touchOnly}>newest first</span>
+    </>
+  );
 }

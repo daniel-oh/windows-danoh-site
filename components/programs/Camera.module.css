@@ -131,3 +131,17 @@
   font-family: "Fira Code", "JetBrains Mono", Menlo, Consolas, monospace;
   font-size: 12px;
 }
+
+/* 98.css gives every .field-row after the first a 6px top margin, meant for
+ * a stacked list: side by side it dropped all but the first choice. */
+.radios > * {
+  margin: 0 !important;
+}
+/* Even columns on a phone, so the second line sits under the first. */
+@media (max-width: 768px) {
+  .radios {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+    gap: 2px 8px;
+  }
+}
