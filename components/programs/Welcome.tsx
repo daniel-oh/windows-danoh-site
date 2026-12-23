@@ -371,11 +371,7 @@ const contentByKey = {
           both here, or try generating your own app: hit <strong>Start &gt; Run</strong>,
           describe what you want, and the AI builds it in seconds.
         </p>
-        <p>
-          Need something designed, built or fixed?{" "}
-          <button type="button" className={styles.workButton} onClick={() => openWorkSite("welcome")}>Work with me</button>
-        </p>
-        <p style={{ fontSize: 11, color: "#444" }}>
+        <p className={styles.aiNote}>
           To try the AI, bring your own Anthropic API key in{" "}
           <a href="#" onClick={(e) => { e.preventDefault(); openProgram("settings"); }} style={{ color: "#000080" }}><strong>Settings</strong></a>,
           or{" "}
@@ -384,6 +380,10 @@ const contentByKey = {
           </a>{" "}
           for an access code.
         </p>
+        <div className={styles.workRow}>
+          <p>Need something designed, built or fixed?</p>
+          <button type="button" className={styles.workButton} onClick={() => openWorkSite("welcome")}>Work with me</button>
+        </div>
         <div className={styles.buttonGroup}>
           <button
             type="button"

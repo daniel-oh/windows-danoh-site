@@ -286,7 +286,52 @@
   }
 }
 
-/* the one button here that starts a job: a full-size target under a thumb */
+/* The AI note explains the paragraph above it, so it sits close to it. */
+.mainContent .aiNote {
+  margin-top: -12px;
+  font-size: 11px;
+  color: #444;
+}
+
+/* The question and its button: one line on a desktop. On a phone the
+ * button takes its own line, the full width of the links row under it, so
+ * the two rows share their edges and height and the wide one leads. */
+.workRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+
+  & p {
+    margin: 0;
+  }
+}
+.workButton {
+  font-weight: bold;
+}
 @media (max-width: 768px), (pointer: coarse) {
-  .workButton { min-height: 44px; padding-inline: 18px; font-size: 14px; }
+  /* .mainContent first: the general 40px phone rule for window buttons
+   * would otherwise win or lose by stylesheet order */
+  .mainContent .workButton,
+  .mainContent .buttonGroup > button {
+    min-height: 44px;
+  }
+  .mainContent .workButton {
+    padding-inline: 18px;
+    font-size: 14px;
+  }
+  .mainContent .aiNote {
+    font-size: 12px;
+  }
+}
+@media (max-width: 768px) {
+  .workRow {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  /* close enough to the button above to read as one group */
+  .workRow + .buttonGroup {
+    margin-top: -8px;
+  }
 }
